@@ -1,35 +1,16 @@
-# Registering
+# Various useful accounts
 
-*(Time: approx 30 minutes)*
-
+(Probably) everyone:
 - [ ]  Get a W&M research computing account! [https://www.wm.edu/offices/it/services/researchcomputing/acctreq/](https://www.wm.edu/offices/it/services/researchcomputing/acctreq/)
-- [ ]  Register for Google Earth Engine - [register without a cloud project](https://code.earthengine.google.com/register)
-- [ ]  [Register for a Planet Labs education account](https://www.planet.com/markets/education-and-research/#apply-now) (I should be able to hook you up with my grant eventually but start here)
 - [ ]  [Create a GitHub account](https://github.com/join) if you don’t have one
 
-# Get the PyCoGSS repo into W&M’s JupyterHub
+If doing Earth observation:
+- [ ]  Register for Google Earth Engine - [register without a cloud project](https://code.earthengine.google.com/register)
+- [ ]  [Register for a Planet Labs education account](https://www.planet.com/markets/education-and-research/#apply-now) (I should be able to hook you up with my grant eventually but start here)
 
-*(Time: approx 15 minutes)*
 
-- [ ]  Fork the [getting-started](https://github.com/pycogss/getting-started) repo from GitHub
-- [ ]  log in to W&M’s JupyterHub [https://jupyterhub.wm.edu/](https://jupyterhub.wm.edu/). Click “Start My Server”, and choose Default Notebook.
-- [ ]  Under “Other” navigate to “Terminal.”
-- [ ]  Clone the repo using `git clone https://github.com/[YOUR USERNAME]/pycogss/getting-started.git`
-- [ ]  Navigate to the newly downloaded `pycogss-getting-started`directory
-
-# Complete warmup notebooks 1 and 2
-
-Complete mini-assignments in the notebooks. Ask Joanmarie for assistance. When you’re done, let Joanmarie know. 
-
-*Notebook 1 approximate time: 2 hours?*
-
-*Notebook 2 approximate time: 6 hours?*
-
----
-
-Now let’s play on the real computers!
-
-# Use VS Code to access HPC
+# HPC resources
+## Use VS Code to access HPC
 
 Detailed borrowed from [NCEAS’s Scalable and Reproducible Approaches to Arctic Research course](https://learning.nceas.ucsb.edu/2023-03-arctic/#setting-up) (an excellent resource!)
 
@@ -65,29 +46,7 @@ If you ever have an issue finding your Python interpreter within your environmen
 4. From here navigate to .*conda* and then *envs*, where you will find a folder for the environment you want to use
 5. Within this environment directory go to *bin* and then scroll down until you find python.11 or whatever the latest version of Python that environment has. Select that. it should work now!
 
-# Make a symbolic connection to the `watersheds` directory
-
-This is where we should dump all our data!! 
-
-In the Terminal (open in VS Code by Ctrl + ` ), enter:
-
-```python
-ln -s /sciclone/data10/watersheds watersheds
-```
-
-Now in your “Explorer” on the left side in VS Code, you should see a directory called “watersheds.” You can now bring files in and out of this space manually. You can also always point a download or saved file to `/sciclone/data/watersheds`with, for example:
-
-```python
-df.to_csv('/sciclone/data10/watersheds/example.csv')
-```
-
-And you should make directories there too:
-
-```python
-aoi_path = Path('/sciclone/data10/watersheds', str(aoi_name))
-```
-
-# Set up conda environments on HPC
+## Set up conda environments on HPC
 
 1. Add two lines to your `.bashrc` file:
 
@@ -106,26 +65,6 @@ conda create -n test python=3.12
 ```
 
 1. Activate that test environment with `conda activate test`. `(test)` should now appear in front of the name of the computer you’re on.
-
-# Build a conda environment to do research with Earth Engine
-
-1. Use the following lines to build a conda environment called `gee` which will have all the useful modules
-
-```python
-conda create -n gee python=3.12
-conda activate gee
-conda install -c conda-forge geemap ipyleaflet geedim numpy geopandas rioxarray
-conda install conda-forge::gdal
-```
-
-# Run the `aoi-2-data` notebook
-
-1. Fork the PyCoGSS recipes repo at https://github.com/pycogss/pycogss_recipes.git
-2. While on the HPC cluster via VS Code, activate a conda environment with `git`, clone your fork to your workspace, and then navigate to the `aoi-2-data` directory
-3. Load up the notebook in the directory and execute all the `import` lines to ensure your environment has all the necessary modules
-4. At the `ee.Authenticate()` step, you’ll have to open up a browser window with a Chrome profile that has been registered for Earth Engine. You might have to do stuff with making a cloud project. Hopefully it doesn’t yell at you in this step (it didn’t for me but I didn’t take screen shots when I was doing it so I can’t show you what mine looked like. I think i made a “dummy” cloud project essentially). If you’re good to go you will get a long hash key to copy and paste into the box at the top of VS Code (like how you enter your password). Hit “Enter” on that, and you should successfully authenticate.  
-5. Modify the `HYBAS_ID` of the watershed of your choosing 
-6. Make sure you are saving to `/sciclone/data10/watersheds`
 
 # Some extra links - Local install
 
